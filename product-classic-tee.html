@@ -4,6 +4,9 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Classic Tee — FitAura</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/css/index.css" />
     <link rel="stylesheet" href="assets/css/fitaura-responsive.css" />
     <style>
@@ -156,43 +159,51 @@
             </div>
           </div>
           <div class="hero-image">
-            <img src="assets/images/product-classic-tee.svg" alt="Classic Tee">
+            <img src="Classic Tee.jpg" alt="Classic Tee">
           </div>
         </div>
       </section>
     </main>
 
-    <footer>
-      <div class="container">
-        <div class="footer-content">
-          <div class="footer-section">
-            <h4>Shop</h4>
-            <a href="shop.html">All Products</a>
-            <a href="product-classic-tee.html">Tees</a>
-            <a href="product-cozy-hoodie.html">Hoodies</a>
-            <a href="product-joggers.html">Bottoms</a>
+    <footer style="background:linear-gradient(135deg,#1a1a1a 0%,#2d2d2d 100%);color:white;padding:60px 20px 30px;margin-top:60px;border-radius:20px 20px 0 0;position:relative;overflow:hidden;">
+      <div style="position:absolute;top:0;left:0;width:100%;height:100%;background:radial-gradient(circle at 30% 20%, rgba(14,165,164,0.1) 0%, transparent 50%),radial-gradient(circle at 70% 80%, rgba(32,201,151,0.1) 0%, transparent 50%);pointer-events:none;"></div>
+      <div class="container" style="position:relative;z-index:1;max-width:1200px;margin:0 auto;">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:40px;margin-bottom:40px;">
+          <div>
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px;">
+              <div style="width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent-light));display:flex;align-items:center;justify-content:center;color:white;font-weight:800;font-size:16px;">FA</div>
+              <div>
+                <div style="font-weight:800;font-size:20px;">FitAura</div>
+                <div style="color:#a1a1a1;font-size:14px;">Be the trend</div>
+              </div>
+            </div>
+            <p style="color:#a1a1a1;line-height:1.6;margin-bottom:20px;">Discover timeless pieces that blend modern design with uncompromising comfort. FitAura brings you quality essentials and streetwear.</p>
+            <div style="display:flex;gap:16px;">
+              <a href="https://instagram.com/fitaura" style="color:#a1a1a1;text-decoration:none;font-size:20px;transition:color 0.3s;" aria-label="Instagram">📷</a>
+              <a href="https://twitter.com/fitaura" style="color:#a1a1a1;text-decoration:none;font-size:20px;transition:color 0.3s;" aria-label="Twitter">🐦</a>
+              <a href="https://facebook.com/fitaura" style="color:#a1a1a1;text-decoration:none;font-size:20px;transition:color 0.3s;" aria-label="Facebook">📘</a>
+            </div>
           </div>
-          <div class="footer-section">
-            <h4>Company</h4>
-            <a href="about.html">About Us</a>
-            <a href="#">Contact</a>
-            <a href="#">Careers</a>
+          <div>
+            <h4 style="font-size:18px;margin-bottom:20px;font-weight:700;">Quick Links</h4>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+              <a href="shop.html" style="color:#a1a1a1;text-decoration:none;font-size:14px;transition:color 0.3s;">Shop</a>
+              <a href="about.html" style="color:#a1a1a1;text-decoration:none;font-size:14px;transition:color 0.3s;">About</a>
+              <a href="#" style="color:#a1a1a1;text-decoration:none;font-size:14px;transition:color 0.3s;">Contact</a>
+              <a href="#" style="color:#a1a1a1;text-decoration:none;font-size:14px;transition:color 0.3s;">Support</a>
+            </div>
           </div>
-          <div class="footer-section">
-            <h4>Support</h4>
-            <a href="#">FAQ</a>
-            <a href="#">Returns</a>
-            <a href="#">Shipping</a>
-          </div>
-          <div class="footer-section">
-            <h4>Connect</h4>
-            <a href="#">Instagram</a>
-            <a href="#">Twitter</a>
-            <a href="#">Facebook</a>
+          <div>
+            <h4 style="font-size:18px;margin-bottom:20px;font-weight:700;">Stay Connected</h4>
+            <p style="color:#a1a1a1;font-size:14px;margin-bottom:16px;">Subscribe to our newsletter for exclusive offers and updates.</p>
+            <form onsubmit="return handleSubscribe(event,this);" style="display:flex;gap:8px;">
+              <input aria-label="email" name="email" placeholder="Your email" style="padding:12px;border-radius:8px;border:1px solid #404040;background:#333;color:white;font-size:14px;flex:1;">
+              <button class="btn" type="submit" style="padding:12px 20px;background:linear-gradient(135deg,var(--accent),var(--accent-light));border:none;border-radius:8px;color:white;font-weight:600;cursor:pointer;">Join</button>
+            </form>
           </div>
         </div>
-        <div class="footer-bottom">
-          <p>&copy; 2025 FitAura Clothing Brand. All rights reserved.</p>
+        <div style="border-top:1px solid #404040;padding-top:20px;text-align:center;color:#a1a1a1;font-size:14px;">
+          <p>&copy; 2025 FitAura. All rights reserved. Made with ❤️ for fashion lovers.</p>
         </div>
       </div>
     </footer>
