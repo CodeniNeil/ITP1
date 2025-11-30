@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FitAura — Streetwear and Essentials</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/index.css" />
+    <link rel="stylesheet" href="assets/css/fitaura-responsive.css" />
+    <style>
+        :root{--accent:#0ea5a4;--accent-light:#20c997;--bg:linear-gradient(135deg,#ffffff 0%,#f9f9f9 100%);--text:#000;--text-secondary:#6f6f6f;--border:#e5e5e5}
+        *{margin:0;padding:0;box-sizing:border-box}
+        html{scroll-behavior:smooth}
+        body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;position:relative}
+        body::before{content:'';position:fixed;top:0;left:0;width:100%;height:100%;background:radial-gradient(circle at 20% 80%, rgba(14,165,164,0.03) 0%, transparent 50%),radial-gradient(circle at 80% 20%, rgba(32,201,151,0.03) 0%, transparent 50%);pointer-events:none;z-index:-1}
+
+        /* Sticky Navigation */
+        header{position:sticky;top:0;background:rgba(255,255,255,0.8);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);z-index:100;display:flex;align-items:center;justify-content:space-between;padding:16px 20px;gap:12px}
+        .brand{display:flex;gap:12px;align-items:center}
+        .logo{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent-light));display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:14px}
+        .brand-text{display:flex;flex-direction:column}
+        .brand-text strong{font-size:15px}
+        .brand-text small{font-size:11px;color:var(--text-secondary)}
+
+        nav{display:flex;gap:8px}
+        .nav-link{color:var(--text);text-decoration:none;padding:8px 12px;border-radius:8px;font-size:14px;transition:background 0.3s}
+        .nav-link:hover{background:#f5f5f5}
+        .nav-link.active{color:var(--accent);font-weight:500}
+
+        .container{max-width:1100px;margin:0 auto;padding:40px 20px}
+        main{margin:48px 0}
+
+        /* Hero Section */
+        .hero-section{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:100vh;margin-bottom:40px;padding:32px 20px;background:linear-gradient(135deg,#e3e8f5 0%,#fff 100%);border-radius:16px;box-shadow:0 4px 32px rgba(26,35,126,0.07);overflow:hidden}
+        .hero-section::before{content:'';position:absolute;top:0;left:0;width:100%;height:100%;background:linear-gradient(45deg, rgba(14,165,164,0.1) 0%, rgba(32,201,151,0.1) 100%);z-index:1}
+        .hero-section img{position:absolute;top:50%;right:10%;transform:translateY(-50%);width:40%;max-width:400px;object-fit:cover;border-radius:12px;box-shadow:0 10px 30px rgba(13,148,136,0.15);z-index:2;animation:float 6s ease-in-out infinite}
+        .hero-section .content{position:relative;z-index:2;text-align:center;max-width:600px}
+        .hero-section h1{margin:0 0 16px 0;font-size:clamp(48px,8vw,72px);color:var(--text);font-weight:800;letter-spacing:-1px;animation:slideUp 1s ease-out;background:linear-gradient(135deg,var(--accent),var(--accent-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+        .hero-section p{margin:16px 0;color:#475569;line-height:1.6;font-size:18px;animation:slideUp 1s ease-out 0.2s both}
+        .hero-section .btn-group{display:flex;gap:12px;margin-top:24px;justify-content:center;animation:slideUp 1s ease-out 0.4s both}
+
+        .btn{display:inline-block;padding:12px 24px;background:var(--accent);color:white;border-radius:8px;text-decoration:none;font-weight:500;transition:all 0.3s;font-size:15px;border:none;cursor:pointer}
+        .btn:hover{background:var(--accent-light);transform:scale(1.05)}
+        .btn-outline{background:transparent;border:2px solid var(--accent);color:var(--accent)}
+        .btn-outline:hover{background:var(--accent);color:white}
+
+        /* Features Section */
+        .features-section{margin:60px 0}
+        .features-section h2{font-size:32px;margin-bottom:40px;text-align:center;font-weight:700;color:var(--text);background:linear-gradient(135deg,var(--accent),var(--accent-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+        .features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:32px;margin-bottom:40px}
+        .feature-card{position:relative;padding:32px 24px;background:linear-gradient(135deg,#ffffff 0%,#f9f9f9 100%);border-radius:20px;border:1px solid rgba(14,165,164,0.1);box-shadow:0 4px 20px rgba(26,35,126,0.06);transition:all 0.4s ease;overflow:hidden}
+        .feature-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:4px;background:linear-gradient(90deg,var(--accent),var(--accent-light));transform:scaleX(0);transition:transform 0.4s ease}
+        .feature-card:hover::before{transform:scaleX(1)}
+        .feature-card:hover{background:linear-gradient(135deg,#f0f9ff 0%,#e0f2fe 100%);transform:translateY(-8px);box-shadow:0 12px 40px rgba(26,35,126,0.15);border-color:var(--accent)}
+        .feature-card h3{margin:0 0 16px 0;color:var(--accent);font-size:20px;font-weight:600;position:relative;z-index:1}
+        .feature-card p{margin:0;color:#475569;font-size:15px;line-height:1.7;position:relative;z-index:1}
+        .feature-card:hover h3{color:#0ea5a4}
+        .feature-card:hover p{color:#334155}
+
+        /* CTA Section */
+        .cta-section{background:linear-gradient(135deg,var(--accent) 0%,#3949ab 100%);padding:48px 20px;border-radius:16px;text-align:center;color:white;margin:40px 0;box-shadow:0 4px 32px rgba(26,35,126,0.09);position:relative;overflow:hidden}
+        .cta-section::before{content:'';position:absolute;top:0;left:0;width:100%;height:100%;background:radial-gradient(circle at 30% 70%, rgba(255,255,255,0.1) 0%, transparent 50%);z-index:1}
+        .cta-section h2{margin:0 0 16px 0;font-size:28px;position:relative;z-index:2}
+        .cta-section p{margin:0 0 24px 0;font-size:16px;opacity:0.95;position:relative;z-index:2}
+        .cta-section .btn{background:white;color:var(--accent);padding:12px 32px;border-radius:8px;text-decoration:none;font-weight:600;transition:all 0.2s ease;box-shadow:0 2px 8px rgba(26,35,126,0.07);position:relative;z-index:2}
+        .cta-section .btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(26,35,126,0.13)}
+
+        /* Products Section */
+        .products-section{margin:80px 0}
+        .products-section h2{font-size:32px;margin-bottom:40px;text-align:center;font-weight:700;color:var(--text)}
+        .products-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:32px}
+        .product-card{background:linear-gradient(135deg,#ffffff 0%,#f9f9f9 100%);border-radius:16px;overflow:hidden;box-shadow:0 4px 24px rgba(26,35,126,0.08);transition:all 0.3s ease;animation:slideUp 1s ease-out forwards;opacity:0;animation-fill-mode:forwards;animation-play-state:paused;animation-delay:calc(var(--delay) * 0.2s);animation-duration:0.8s}
+        .product-card:hover{transform:translateY(-8px);box-shadow:0 12px 40px rgba(26,35,126,0.12)}
+        .product-card img{width:100%;height:200px;object-fit:cover;transition:transform 0.3s ease}
+        .product-card:hover img{transform:scale(1.05)}
+        .product-card .content{padding:20px;text-align:center}
+        .product-card h3{margin:0 0 8px 0;font-size:20px;color:var(--text);font-weight:600}
+        .product-card p{margin:0 0 16px 0;color:#6b7280;font-size:14px;line-height:1.5}
+        .product-card .price{font-size:18px;font-weight:700;color:var(--accent);margin-bottom:16px}
+        .product-card .btn{background:var(--accent);color:white;padding:10px 20px;border-radius:8px;text-decoration:none;font-weight:500;transition:all 0.3s}
+        .product-card .btn:hover{background:var(--accent-light);transform:scale(1.05)}
+
+        /* Fade in animation */
+        .fade-in{opacity:0;animation:fadeIn 0.8s ease-out forwards}
+        @keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+        @keyframes slideUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+        @keyframes float{0%,100%{transform:translateY(0px)}50%{transform:translateY(-10px)}}
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <div class="logo">FA</div>
+        <div class="brand-text">
+          <strong>FitAura</strong>
+          <small>Be the trend</small>
+        </div>
+      </div>
+
+      <nav style="display:flex;gap:8px;align-items:center;">
+        <a class="nav-link active" href="index.html">Home</a>
+        <a class="nav-link" href="shop.html">Shop</a>
+        <a class="nav-link" href="about.html">About</a>
+        <a class="nav-link" href="login.html">Login</a>
+      </nav>
+      <a href="signup.html" class="btn btn-primary btn-lg" style="margin-left:18px;box-shadow:0 4px 24px #0ea5a422;min-width:140px;text-align:center;padding:14px 28px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent-light));font-weight:600;font-size:16px;">Sign Up</a>
+    </header>
+
+    <div class="container">
+      <main>
+        <section class="hero-section fade-in">
+          <div class="content">
+            <h1>Streetwear & Essentials</h1>
+            <p>Discover timeless pieces that blend modern design with uncompromising comfort. FitAura brings you quality essentials and streetwear that make you feel confident and authentic.</p>
+            <div class="btn-group">
+              <a href="shop.html" class="btn">Shop Now</a>
+              <a href="about.html" class="btn btn-outline">Learn More</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="features-section fade-in">
+          <h2>Why Choose FitAura?</h2>
+          <div class="features-grid">
+            <div class="feature-card">
+              <h3>Premium Quality</h3>
+              <p>We source the finest materials and maintain rigorous quality standards in every piece we create.</p>
+            </div>
+            <div class="feature-card">
+              <h3>Timeless Design</h3>
+              <p>Our pieces are designed to last, blending contemporary style with classic appeal that never goes out of fashion.</p>
+            </div>
+            <div class="feature-card">
+              <h3>Comfort First</h3>
+              <p>Every item is crafted with your comfort in mind, ensuring you look and feel great all day long.</p>
+            </div>
+            <div class="feature-card">
+              <h3>Sustainable</h3>
+              <p>We're committed to ethical manufacturing and environmentally conscious practices throughout our supply chain.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="products-section fade-in">
+          <h2>Featured Products</h2>
+          <div class="products-grid">
+            <div class="product-card">
+              <img src="assets/images/product-classic-tee.svg" alt="Classic Tee">
+              <div class="content">
+                <h3>Classic Tee</h3>
+                <p>A comfortable, breathable tee made from premium cotton.</p>
+                <div class="price">₱1,624.00</div>
+                <a href="product-classic-tee.html" class="btn">View Product</a>
+              </div>
+            </div>
+            <div class="product-card">
+              <img src="assets/images/product-hoodie.svg" alt="Cozy Hoodie">
+              <div class="content">
+                <h3>Cozy Hoodie</h3>
+                <p>A warm hoodie with a soft brushed interior.</p>
+                <div class="price">₱2,744.00</div>
+                <a href="product-cozy-hoodie.html" class="btn">View Product</a>
+              </div>
+            </div>
+            <div class="product-card">
+              <img src="assets/images/product-joggers.svg" alt="Comfy Joggers">
+              <div class="content">
+                <h3>Comfy Joggers</h3>
+                <p>Soft, tapered joggers designed for movement and comfort.</p>
+                <div class="price">₱2,184.00</div>
+                <a href="product-joggers.html" class="btn">View Product</a>
+              </div>
+            </div>
+            <div class="product-card">
+              <img src="assets/images/product-cap.svg" alt="Classic Cap">
+              <div class="content">
+                <h3>Classic Cap</h3>
+                <p>A minimal, curved-brim cap made from breathable cotton.</p>
+                <div class="price">₱1,064.00</div>
+                <a href="product-cap.html" class="btn">View Product</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="cta-section fade-in">
+          <h2>Ready to Find Your FitAura?</h2>
+          <p>Explore our latest collection and discover pieces that match your unique style.</p>
+          <a href="shop.html" class="btn">Start Shopping</a>
+        </section>
+      </main>
+
+      <footer>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
+          <div>
+            <div style="font-weight:700">FitAura</div>
+            <div style="color:#6b7280">Streetwear and essentials that feel like you.</div>
+          </div>
+          <div style="min-width:220px">
+            <form onsubmit="return handleSubscribe(event,this);" style="display:flex;gap:8px">
+              <input aria-label="email" name="email" placeholder="Your email" style="padding:8px;border-radius:6px;border:1px solid #e5e7eb;flex:1">
+              <button class="btn" type="submit">Join</button>
+            </form>
+          </div>
+          <div class="social" style="display:flex;gap:10px;align-items:center">
+            <a href="https://instagram.com/fitaura" aria-label="Instagram" title="Instagram" target="_blank" rel="noopener">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="18" height="18" rx="5" stroke="#6b7280" stroke-width="1.2" fill="none"/><circle cx="12" cy="12" r="3" stroke="#6b7280" stroke-width="1.2" fill="none"/><circle cx="17.5" cy="6.5" r="0.7" fill="#6b7280"/></svg>
+            </a>
+            <a href="https://twitter.com/fitaura" aria-label="Twitter" title="Twitter" target="_blank" rel="noopener">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 7.5c-.6.3-1.2.5-1.9.6.7-.4 1.2-1 1.4-1.8-.6.4-1.4.7-2.2.9C16.9 6 16 5.5 15 5.5c-1.6 0-2.8 1.4-2.4 3C11 8.6 9.2 7.7 8 6.4c-.8 1.3-.1 3 1.1 3.6-.5 0-1-.2-1.4-.4 0 1.5 1.1 2.8 2.6 3.1-.5.2-1.1.2-1.6.1.4 1.2 1.6 2.1 3 2.1C15 18 17 16.9 18 15c1.1-.8 1.8-2 1.8-3.4 0-.1 0-.3 0-.4.2-.1.4-.3.6-.5-.2.1-.4.2-.6.2z" stroke="#6b7280" stroke-width="0.8" fill="none"/></svg>
+            </a>
+            <a href="https://facebook.com/fitaura" aria-label="Facebook" title="Facebook" target="_blank" rel="noopener">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15 3h2.5V6H15v2h2.5V21H15v-13h-2v-3h2z" stroke="#6b7280" stroke-width="0.9" fill="none"/></svg>
+            </a>
+          </div>
+        </div>
+        <div style="margin-top:20px">© <span id="year"></span> FitAura. All rights reserved.</div>
+      </footer>
+    </div>
+
+    <script>
+      document.getElementById('year').textContent=new Date().getFullYear();
+      function handleSubscribe(e, form) {
+        e.preventDefault();
+        var email = (form.querySelector('input[name="email"]')||{}).value || '';
+        var subject = encodeURIComponent('Subscribe to FitAura Newsletter');
+        var body = encodeURIComponent('Please subscribe this email: ' + email);
+        window.location.href = 'mailto:hello@fitaura.com?subject=' + subject + '&body=' + body;
+        return false;
+      }
+      document.addEventListener('DOMContentLoaded', function () {
+        document.body.style.opacity = 0;
+        document.body.style.transition = 'opacity 360ms ease';
+        requestAnimationFrame(function(){ document.body.style.opacity = 1 });
+        var links = document.querySelectorAll('a[href]');
+        links.forEach(function(a){
+          var href = a.getAttribute('href');
+          if (!href) return;
+          if (href.match(/\.html$/) || href.startsWith(window.location.origin) || href.startsWith('./') || href.startsWith('/') ){
+            a.addEventListener('click', function(ev){ if (a.target === '_blank') return; ev.preventDefault(); var dest = a.getAttribute('href'); document.body.style.opacity = 0; setTimeout(function(){ window.location = dest; }, 360); });
+          }
+        });
+      });
+      // highlight active nav link based on current page
+      (function highlightCurrentPage() {
+        var currentFile = window.location.pathname.split('/').pop() || 'index.html';
+        if (currentFile === '' || currentFile === '/') currentFile = 'index.html';
+        var navLinks = document.querySelectorAll('.nav-link');
+        navLinks.forEach(function(link) {
+          link.classList.remove('active');
+          var href = link.getAttribute('href');
+          if (href === currentFile || (currentFile === 'index.html' && href === 'index.html')) {
+            link.classList.add('active');
+          }
+        });
+      })();
+
+      // Trigger product card animations
+      function triggerProductAnimations() {
+        const productCards = document.querySelectorAll('.product-card');
+        productCards.forEach((card, index) => {
+          card.style.setProperty('--delay', index);
+          card.style.animationPlayState = 'running';
+        });
+      }
+
+      // Trigger animations on load
+      window.addEventListener('load', triggerProductAnimations);
+    </script>
+    <script src="assets/js/smooth-scroll.js"></script>
+  </body>
+</html>
